@@ -7,6 +7,10 @@
   "license": "UNLICENSED",
   "scripts": {
     "build": "nest build",
+    "typeorm": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js",
+    "migration:generate": "npm run build && npm run typeorm migration:generate -- -d src/config/typeorm.config.ts",
+    "migration:run": "npm run typeorm migration:run -- -d src/config/typeorm.config.ts",
+    "migration:revert": "npm run typeorm migration:revert -- -d src/config/typeorm.config.ts",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start",
     "start:dev": "nodemon --legacy-watch --watch src --exec ts-node src/main.ts",
